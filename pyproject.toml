@@ -1,0 +1,32 @@
+[project]
+name = "transciptionpy"
+version = "0.1.0"
+description = "Aplicación web para transcribir videos MP4 a texto usando Whisper"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.32.0",
+    "openai-whisper>=20231117",
+    "ffmpeg-python>=0.2.0",
+    "torch>=2.0.0",
+    "numpy>=1.24.0",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "black>=24.0.0",
+    "ruff>=0.3.0",
+]
+
+[tool.uv]
+python-downloads = "automatic"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+torchvision = [{ index = "pytorch-cu128" }]
